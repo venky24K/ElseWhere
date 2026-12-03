@@ -41,7 +41,6 @@ interface AgentState {
   isRunning: boolean;
   currentGoal: string;
   currentStep: number;
-  maxSteps: number;
   logs: AgentStepLog[];
   error: string | null;
   completed: boolean;
@@ -112,7 +111,6 @@ export const useAgentStore = create<AgentState>((set, get) => ({
   isRunning: false,
   currentGoal: '',
   currentStep: 0,
-  maxSteps: 10,
   logs: [],
   error: null,
   completed: false,
@@ -233,10 +231,10 @@ export const useAgentStore = create<AgentState>((set, get) => ({
     ];
 
     let stepCounter = 0;
-    const maxSteps = get().maxSteps;
 
     try {
-      while (stepCounter < maxSteps) {
+      // No step cap: the agent runs until it stops requesting tools or the user stops it.
+      while (true) {
         if (!get().isRunning || controller.signal.aborted) {
           break;
         }
@@ -393,22 +391,6 @@ export const useAgentStore = create<AgentState>((set, get) => ({
             }),
           });
         }
-      }
-
-      if (stepCounter >= maxSteps) {
-        set((state) => ({
-          isRunning: false,
-          completed: true,
-          agentAbortController: null,
-          logs: [
-            ...state.logs,
-            {
-              stepIndex: stepCounter + 1,
-              completedSummary: `Reached max step limit (${maxSteps} steps). Staged edits are ready for review.`,
-              timestamp: Date.now(),
-            },
-          ],
-        }));
       }
     } catch (err: any) {
       if (err.name === 'AbortError' || err.message?.includes('aborted')) {

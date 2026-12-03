@@ -311,7 +311,6 @@ export const AiPanel: React.FC<AiPanelProps> = ({ forcedMode = 'agent' }) => {
     isRunning: isAgentRunning,
     currentGoal,
     currentStep,
-    maxSteps,
     logs: agentLogs,
     error: agentError,
     pendingEdits,
@@ -765,7 +764,7 @@ export const AiPanel: React.FC<AiPanelProps> = ({ forcedMode = 'agent' }) => {
             <div className="flex items-center justify-between px-3 py-1.5 bg-card border-t border-border-subtle text-xs">
               <div className="flex items-center gap-2 text-text-secondary text-xs">
                 <Loader2 size={13} className="animate-spin text-amber-500" />
-                <span>Agent running (Step {currentStep}/{maxSteps})...</span>
+                <span>Agent running (Step {currentStep})...</span>
               </div>
               <button
                 type="button"

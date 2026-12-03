@@ -1,0 +1,78 @@
+% !TEX program = tectonic
+% Also compiles cleanly with XeLaTeX, LuaLaTeX, or pdfLaTeX
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[a4paper,top=3.2cm,bottom=3.2cm,left=3.0cm,right=3.0cm]{geometry}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{microtype}
+
+% Universal font setup: Times New Roman / Times
+\usepackage{iftex}
+\ifboolexpr{bool{xetex} or bool{luatex}}{
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{
+    \setmainfont{Times New Roman}
+  }{
+    \IfFontExistsTF{Book Antiqua}{
+      \setmainfont{Book Antiqua}
+    }{
+      \IfFontExistsTF{TeX Gyre Termes}{
+        \setmainfont{TeX Gyre Termes}
+      }{}
+    }
+  }
+}{
+  \usepackage{mathptmx}
+}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{13pt}{17pt}\selectfont DEPARTMENT OF COMPUTER SCIENCE \&}\par
+  \vspace{2pt}
+  {\fontsize{13pt}{17pt}\selectfont ENGINEERING}\par
+  \vspace{6pt}
+  {\fontsize{12pt}{16pt}\selectfont \textbf{SRM University-AP}}\par
+  \vspace{3pt}
+  {\fontsize{11pt}{15pt}\selectfont Neerukonda, Mangalgiri, Guntur}\par
+  \vspace{2pt}
+  {\fontsize{11pt}{15pt}\selectfont Amaravati, Andhra Pradesh - 522 240}\par
+
+  \vspace{0.8cm}
+  \includegraphics[width=2.3cm]{srm-logo.png}\par
+
+  \vspace{1.1cm}
+  {\fontsize{13pt}{16pt}\selectfont \textbf{CERTIFICATE}}\par
+\end{center}
+
+\vspace{1.1cm}
+
+\begin{spacing}{1.45}
+\noindent This is to certify that the report entitled \textbf{ElseWhere: High-Performance Local-First Collaborative \LaTeX{} \& AI-Assisted Research Authoring Platform} submitted by \textbf{Venkatesh Konnipati (AP23110011492)} to the SRM University-AP in partial fulfillment of the requirements for the award of the Degree of Bachelor of Technology in the Department of Computer Science \& Engineering is a bonafide record of the project work carried out under my/our guidance and supervision. This report in any form has not been submitted to any other University or Institute for any purpose.
+\end{spacing}
+
+\vfill
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+  \textbf{Project Guide}\par
+  \vspace{1.6cm}
+  Signature: \makebox[4.2cm]{\dotfill}\par
+  \vspace{0.25cm}
+  Name: Dr.\ Sanjay Kumar
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+  \textbf{Head of Department}\par
+  \vspace{1.6cm}
+  Signature: \makebox[4.2cm]{\dotfill}\par
+  \vspace{0.25cm}
+  Name: Dr.\ V M Manikandan
+\end{minipage}
+
+\vspace{0.8cm}
+
+\end{document}
